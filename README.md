@@ -43,6 +43,11 @@ Get-Help about_Comparison_Operators
 | **2** | コマンドレットヘルプ (MAML) | インストーラ（要管理者・本体更新で再実行） | ✅ Core/Management/Utility/Diagnostics **4モジュール全242コマンドレット完訳（100%）** [docs/PHASE2-MAML.md](docs/PHASE2-MAML.md) |
 | **3** | ランタイム文字列 (.resources.dll) | サテライトアセンブリのパッチ | 構想 |
 
+## リリース
+
+公開手順（GitHub + PowerShell Gallery + コマンドレットパッチ適用）は
+[docs/RELEASE.md](docs/RELEASE.md) を参照してください。
+
 ## 貢献
 
 翻訳の追加・修正は大歓迎です。[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) を参照してください。

@@ -70,7 +70,8 @@
 - ただし **`Microsoft.PowerShell.Core`（`Where-Object` / `ForEach-Object` 等）は
   例外**で、ヘルプ `System.Management.Automation.dll-Help.xml` は
   `$PSHOME\ja-JP\` 直下に置く必要がある（`$PSHOME\Modules\...` ではない）。
-  → Patch-CmdletHelp.ps1 に Core 用の分岐を追加すること（TODO）。
+  → **実装済み**: Patch-CmdletHelp.ps1 が `Microsoft.PowerShell.Core` を検出すると
+    `$PSHOME\ja-JP\` 直下へ配置する分岐を持つ。
 
 ## 互換プロキシ経由のコマンドレットは対象外
 
