@@ -96,8 +96,31 @@ foreach ($f in $helpFiles) {
     }
 }
 
+# $PSHOME 直下レベルの汎用ヘルプ（引数なし help の default.help.txt 等）を
+# $PSHOME\ja-JP\ へ配置する。build/pshome-help/ja-JP/*.help.txt が対象。
+$psHomeHelpSrc = Join-Path (Split-Path $MamlRoot -Parent) 'pshome-help\ja-JP'
+if (Test-Path $psHomeHelpSrc) {
+    $psHomeJa = Join-Path $PSHOME 'ja-JP'
+    foreach ($hf in Get-ChildItem $psHomeHelpSrc -Filter '*.help.txt' -File) {
+        $dst = Join-Path $psHomeJa $hf.Name
+        if ($Restore) {
+            if (Test-Path $dst) {
+                if ($PSCmdlet.ShouldProcess($dst, "削除(パッチ復元)")) { Remove-Item $dst -Force; $applied++ }
+            }
+            continue
+        }
+        if ($PSCmdlet.ShouldProcess($dst, "汎用ヘルプを配置")) {
+            New-Item -ItemType Directory -Force -Path $psHomeJa | Out-Null
+            Copy-Item $hf.FullName $dst -Force
+            $applied++
+            Write-Host "  配置: (PSHOME) -> $dst" -ForegroundColor Green
+        }
+    }
+}
+
 Write-Host "`n完了: $applied 件を$(if($Restore){'削除'}else{'配置'})しました。" -ForegroundColor Green
 if (-not $Restore) {
-    Write-Host "確認: pwsh -NoProfile -Command { Get-Help Get-ChildItem }" -ForegroundColor DarkGray
+    Write-Host "確認1: pwsh -NoProfile -Command { Get-Help Get-ChildItem }" -ForegroundColor DarkGray
+    Write-Host "確認2: pwsh -NoProfile -Command { help }   # 引数なしhelpが日本語に" -ForegroundColor DarkGray
     Write-Host "注意: PowerShell 本体を更新するとパッチは消えます。更新後は再実行してください。" -ForegroundColor Yellow
 }

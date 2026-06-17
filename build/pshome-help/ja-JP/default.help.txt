@@ -1,0 +1,107 @@
+
+TOPIC
+    PowerShell ヘルプ システム
+
+簡単な説明
+    PowerShell のコマンドレットや概念に関するヘルプを表示します。
+    (PSHelpJaJP 日本語パッチ版)
+
+詳細な説明
+    PowerShell のヘルプは、コマンドレット・関数・スクリプト・モジュールを
+    説明し、PowerShell 言語の要素を含む概念を解説します。
+
+    PowerShell はヘルプ ファイルを同梱していませんが、オンラインでヘルプを
+    読むか、Update-Help コマンドレットでヘルプ ファイルをコンピューターに
+    ダウンロードし、Get-Help コマンドレットでコマンドラインに表示できます。
+
+    Update-Help コマンドレットを使うと、公開された更新版ヘルプを随時取得でき、
+    ローカルのヘルプ内容を最新に保てます。
+
+    ヘルプ ファイルが無い場合、Get-Help はコマンドレット・関数・スクリプトの
+    自動生成ヘルプを表示します。
+
+
+  オンライン ヘルプ
+    PowerShell のオンライン ヘルプは次の場所にあります。
+    https://go.microsoft.com/fwlink/?LinkID=108518
+
+    任意のコマンドレットや関数のオンライン ヘルプを開くには、次を入力します。
+
+        Get-Help <コマンドレット名> -Online
+
+  UPDATE-HELP
+    ヘルプ ファイルをコンピューターにダウンロード・インストールするには:
+
+       1. 「管理者として実行」で PowerShell を起動します。
+       2. 次を入力します。
+
+          Update-Help
+
+    ヘルプ ファイルのインストール後は、Get-Help コマンドレットでヘルプ
+    トピックを表示できます。Update-Help で更新版を取得すれば、ローカルの
+    ヘルプ ファイルを常に最新に保てます。
+
+    Update-Help コマンドレットの詳細は、次を入力します。
+
+       Get-Help Update-Help -Online
+
+    または次を参照してください: https://go.microsoft.com/fwlink/?LinkID=210614
+
+
+  GET-HELP
+    Get-Help コマンドレットは、コンピューター上のヘルプ ファイルの内容を
+    コマンドラインに表示します。ヘルプ ファイルが無い場合は、コマンドレットや
+    関数の基本的なヘルプを表示します。オンライン ヘルプの表示にも使えます。
+
+    コマンドレットのヘルプを表示するには、次を入力します。
+
+        Get-Help <コマンドレット名>
+
+    オンライン ヘルプを表示するには、次を入力します。
+
+        Get-Help <コマンドレット名> -Online
+
+    概念トピックのタイトルは "About_" で始まります。概念や言語要素のヘルプを
+    表示するには、次を入力します。
+
+        Get-Help About_<トピック名>
+
+    すべてのヘルプ ファイルから単語や語句を検索するには、次を入力します。
+
+        Get-Help <検索語>
+
+    Get-Help コマンドレットの詳細は、次を入力します。
+
+        Get-Help Get-Help -Online
+
+    または次を参照してください: https://go.microsoft.com/fwlink/?LinkID=113316
+
+
+  例:
+      Save-Help              : インターネットからヘルプ ファイルをダウンロードし、
+                               ファイル共有に保存します。
+
+      Update-Help            : インターネットまたはファイル共有からヘルプ
+                               ファイルをダウンロードしてインストールします。
+
+      Get-Help Get-Process   : Get-Process コマンドレットのヘルプを表示します。
+
+      Get-Help Get-Process -Online
+                             : Get-Process のオンライン ヘルプを開きます。
+
+      Help Get-Process       : Get-Process のヘルプを1ページずつ表示します。
+
+      Get-Process -?         : Get-Process コマンドレットのヘルプを表示します。
+
+      Get-Help About_Modules : PowerShell モジュールのヘルプを表示します。
+
+      Get-Help remoting      : ヘルプ トピックから "remoting" を検索します。
+
+  関連項目:
+      about_Updatable_Help
+      Get-Help
+      Save-Help
+      Update-Help
+
+----
+原文: PowerShell-Docs (CC BY 4.0) の翻訳 / PSHelpJaJP
