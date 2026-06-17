@@ -1,0 +1,303 @@
+TOPIC
+    about_Signing
+
+簡単な説明
+    スクリプトが PowerShell の実行ポリシーに準拠するように署名する方法を
+    説明します。
+
+詳細な説明
+    この情報は、Windows 上で実行している PowerShell にのみ適用されます。
+
+    Restricted 実行ポリシーは、どのスクリプトの実行も許可しません。AllSigned
+    および RemoteSigned 実行ポリシーは、デジタル署名のないスクリプトを
+    PowerShell が実行することを防ぎます。
+
+    このトピックでは、実行ポリシーが RemoteSigned のときでも、署名されていない
+    特定のスクリプトを実行する方法と、自分用にスクリプトに署名する方法を
+    説明します。
+
+    PowerShell は、次の種類のファイルの Authenticode 署名を確認します。
+
+    - .ps1 スクリプトファイル
+    - .psm1 モジュールファイル
+    - .psd1 モジュールマニフェストおよびデータファイル
+    - .ps1xml 型および書式設定 XML ファイル
+    - .cdxml CDXML スクリプトファイル
+    - .xaml XAML スクリプトファイル
+
+    PowerShell の実行ポリシーについて詳しくは、about_Execution_Policies を
+    参照してください。
+
+署名済みスクリプトの実行を許可する
+
+    コンピューターで初めて PowerShell を起動すると、既定の Restricted 実行
+    ポリシーが有効になっている可能性が高いです。
+
+    Restricted ポリシーは、すべてのスクリプトの実行を防ぎます。
+
+    コンピューターで有効な実行ポリシーを確認するには、次のように入力します。
+
+        Get-ExecutionPolicy
+
+    RemoteSigned ポリシーでは、署名済みスクリプトや、ローカルで作成した署名
+    されていないスクリプトを実行できます。このポリシーを構成するには、
+    「管理者として実行」オプションで PowerShell を起動し、次のコマンドで実行
+    ポリシーを変更します。
+
+        Set-ExecutionPolicy RemoteSigned
+
+    詳しくは、Set-ExecutionPolicy コマンドレットのヘルプトピックを参照して
+    ください。
+
+    署名済みスクリプトを実行するには、信頼された発行元によるデジタル署名が
+    スクリプトに必要です。コード署名証明書は、コンピューターで信頼されている
+    証明機関によって発行されている必要があります。自己署名証明書は、
+    コンピューターの信頼されたルート証明書ストアにインストールする必要が
+    あります。
+
+RemoteSigned ポリシーで署名されていないスクリプトを実行する
+
+    PowerShell の実行ポリシーが RemoteSigned の場合、PowerShell は、電子メール
+    やインスタントメッセージプログラムを通じて受け取った署名されていない
+    スクリプトを含め、インターネットからダウンロードされた署名されていない
+    スクリプトを実行しません。
+
+    ダウンロードしたスクリプトを実行しようとすると、PowerShell は次のエラー
+    メッセージを表示します。
+
+        The file <file-name> cannot be loaded. The file <file-name> is not
+        digitally signed. The script will not execute on the system. Please see
+        "Get-Help about_Signing" for more details.
+
+    スクリプトを実行する前に、信頼できるかどうかコードを確認してください。
+    スクリプトは、あらゆる実行可能プログラムと同じ効果を持ちます。
+
+    署名されていないスクリプトを実行するには、Unblock-File コマンドレットを
+    使用するか、次の手順を使用します。
+
+    1. スクリプトファイルをコンピューターに保存します。
+    2. スタートをクリックし、マイコンピューターをクリックして、保存した
+       スクリプトファイルを見つけます。
+    3. スクリプトファイルを右クリックし、プロパティをクリックします。
+    4. ブロックの解除をクリックします。
+
+    インターネットからダウンロードしたスクリプトがデジタル署名されているが、
+    その発行元を信頼するかどうかをまだ選択していない場合、PowerShell は次の
+    メッセージを表示します。
+
+        Do you want to run software from this untrusted publisher?
+        The file <file-name> is published by CN=<publisher-name>. This
+        publisher is not trusted on your system. Only run scripts
+        from trusted publishers.
+
+        [V] Never run  [D] Do not run  [R] Run once  [A] Always run
+        [?] Help (default is "D"):
+
+    発行元を信頼する場合は、Run once または Always run を選択します。発行元を
+    信頼しない場合は、Never run または Do not run を選択します。Never run または
+    Always run を選択すると、PowerShell はこの発行元について再度確認を求めません。
+
+スクリプトに署名する方法
+
+    自分で作成したスクリプトや、他のソースから入手したスクリプトに署名できます。
+    スクリプトに署名する前に、実行しても安全であることを各コマンドで確認して
+    ください。
+
+    スクリプトファイルに署名する方法について詳しくは、
+    Set-AuthenticodeSignature を参照してください。
+
+    PowerShell 3.0 の PKI モジュールで導入された New-SelfSignedCertificate
+    コマンドレットは、テストに適した自己署名証明書を作成します。詳しくは、
+    New-SelfSignedCertificate コマンドレットのヘルプトピックを参照してください。
+
+    スクリプトにデジタル署名を追加するには、コード署名証明書で署名する必要が
+    あります。スクリプトファイルの署名に適した証明書には、次の 2 種類が
+    あります。
+
+    - 証明機関によって作成された証明書: 有料で、公的な証明機関が本人確認を
+      行い、コード署名証明書を発行します。信頼できる証明機関から証明書を購入
+      すると、それらの証明機関を信頼する Windows を実行する他のコンピューター
+      のユーザーとスクリプトを共有できます。
+
+    - 自分で作成する証明書: 自分のコンピューターを証明書の作成権限機関として、
+      自己署名証明書を作成できます。この証明書は無料で、自分のコンピューターで
+      スクリプトを記述、署名、実行できます。ただし、自己署名証明書で署名した
+      スクリプトは、他のコンピューターでは実行されません。
+
+    自己署名証明書は、テスト目的のスクリプト署名にのみ使用してください。
+    自己署名証明書は、共有したいスクリプトには適していません。
+
+    自己署名証明書を作成する場合は、証明書で秘密キーの保護を強力に有効にして
+    ください。これにより、悪意のあるプログラムがあなたの代わりにスクリプトに
+    署名することを防ぎます。手順はこのトピックの末尾に記載しています。
+
+自己署名証明書を作成する
+
+    自己署名証明書を作成するには、PKI モジュールの New-SelfSignedCertificate
+    コマンドレットを使用します。このモジュールは PowerShell 3.0 で導入されました。
+    詳しくは、New-SelfSignedCertificate コマンドレットのヘルプトピックを参照
+    してください。
+
+        $params = @{
+            Subject = 'CN=PowerShell Code Signing Cert'
+            Type = 'CodeSigning'
+            CertStoreLocation = 'Cert:\CurrentUser\My'
+            HashAlgorithm = 'sha256'
+        }
+        $cert = New-SelfSignedCertificate @params
+
+    Makecert.exe の使用
+
+    以前のバージョンの Windows で自己署名証明書を作成するには、証明書作成
+    ツール MakeCert.exe を使用します。このツールは、Microsoft .NET SDK
+    (バージョン 1.1 以降) および Microsoft Windows SDK に含まれています。
+
+    MakeCert.exe ツールの構文とパラメーターの説明について詳しくは、証明書作成
+    ツール (MakeCert.exe) を参照してください。
+
+    MakeCert.exe ツールを使用して証明書を作成するには、SDK コマンドプロンプト
+    ウィンドウで次のコマンドを実行します。
+
+    注: 最初のコマンドは、コンピューター用のローカル証明機関を作成します。
+    2 番目のコマンドは、その証明機関から個人用証明書を生成します。コマンドは
+    表示されているとおりにコピーまたは入力できます。証明書名は変更できますが、
+    置き換えは不要です。
+
+        makecert -n "CN=PowerShell Local Certificate Root" -a sha256 `
+        -eku 1.3.6.1.5.5.7.3.3 -r -sv root.pvk root.cer `
+        -ss Root -sr localMachine
+
+        makecert -pe -n "CN=PowerShell User" -ss MY -a sha256 `
+        -eku 1.3.6.1.5.5.7.3.3 -iv root.pvk -ic root.cer
+
+    MakeCert.exe ツールは秘密キーのパスワードを要求します。このパスワードに
+    より、あなたの同意なしに証明書を使用またはアクセスできないようになります。
+    覚えられるパスワードを作成して入力してください。このパスワードは、後で
+    証明書を取得するときに使用します。
+
+    証明書が正しく生成されたことを確認するには、次のコマンドでコンピューターの
+    証明書ストアにある証明書を取得します。ファイルシステムのディレクトリには
+    証明書ファイルは見つかりません。
+
+    PowerShell プロンプトで、次のように入力します。
+
+        Get-ChildItem Cert:\CurrentUser\my -CodeSigning
+
+    このコマンドは、PowerShell 証明書プロバイダーを使用して証明書に関する
+    情報を表示します。
+
+    証明書が作成されている場合、出力には証明書を識別する thumbprint が次の
+    ような表示で示されます。
+
+        Directory: Microsoft.PowerShell.Security\Certificate::CurrentUser\My
+
+        Thumbprint                                Subject
+        ----------                                -------
+        4D4917CB140714BA5B81B96E0B18AAF2C4564FDF  CN=PowerShell User
+
+スクリプトに署名する
+
+    自己署名証明書を作成したら、スクリプトに署名できます。AllSigned 実行
+    ポリシーを使用している場合、スクリプトに署名すると、そのスクリプトを
+    コンピューターで実行できるようになります。
+
+    次のサンプルスクリプト Add-Signature.ps1 は、スクリプトに署名します。
+    ただし、AllSigned 実行ポリシーを使用している場合は、実行する前に
+    Add-Signature.ps1 スクリプト自体に署名する必要があります。
+
+    重要: PowerShell 7.2 より前では、スクリプトは ASCII または UTF8NoBOM
+    エンコードで保存する必要があります。PowerShell 7.2 以降は、任意の
+    エンコード形式の署名済みスクリプトをサポートします。
+
+    このスクリプトを使用するには、次のテキストをテキストファイルにコピーし、
+    Add-Signature.ps1 という名前を付けます。
+
+        ## SIGNS A FILE
+        [CmdletBinding()]
+        param(
+            [Parameter(Mandatory=$true)]
+            [string] $File
+        )
+
+        $cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert |
+            Select-Object -First 1
+
+        Set-AuthenticodeSignature -FilePath $File -Certificate $cert
+
+    Add-Signature.ps1 スクリプトファイルに署名するには、PowerShell コマンド
+    プロンプトで次のコマンドを入力します。
+
+        $cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert |
+            Select-Object -First 1
+
+        Set-AuthenticodeSignature Add-Signature.ps1 $cert
+
+    Set-AuthenticodeSignature コマンドレットは、ファイルの末尾にコメント
+    ブロックとして署名を追加します。コメントブロックは # SIG # で始まり、
+    # SIG # で終わります。
+
+    スクリプトに署名した後は、ローカルコンピューターで実行できます。ただし、
+    PowerShell の実行ポリシーが信頼された機関のデジタル署名を必要とする
+    コンピューターでは、スクリプトは実行されません。実行しようとすると、
+    PowerShell は次のエラーメッセージを表示します。
+
+        The file C:\remote_file.ps1 cannot be loaded. The signature of the
+        certificate cannot be verified.
+        At line:1 char:15
+        + .\ remote_file.ps1 <<<<
+
+    自分で書いていないスクリプトを実行したときに PowerShell がこのメッセージ
+    を表示する場合は、署名されていないスクリプトと同様に扱ってください。
+    信頼できるかどうかをコードで判断してください。
+
+秘密キーの強力な保護を有効にする
+
+    秘密キーと証明書がコンピューター上にある場合、悪意のあるプログラムが
+    あなたの代わりにスクリプトに署名し、PowerShell にそれらを実行する権限を
+    与える可能性があります。
+
+    あなたの代わりに自動的に署名されることを防ぐには、証明書マネージャー
+    Certmgr.exe を使用して、署名キーと証明書を .pfx ファイルにエクスポート
+    します。証明書マネージャーは、Microsoft .NET SDK、Microsoft Windows SDK、
+    および Internet Explorer に含まれています。
+
+    証明書をエクスポートするには、次の手順を実行します。
+
+    1. 証明書マネージャーを起動します。
+    2. PowerShell Local Certificate Root によって発行された証明書を選択します。
+    3. エクスポートをクリックして、証明書のエクスポートウィザードを開始します。
+    4. はい、秘密キーをエクスポートしますを選択し、次へをクリックします。
+    5. 強力な保護を有効にするを選択します。
+    6. パスワードを入力し、確認のためにもう一度入力します。
+    7. .pfx 拡張子のファイル名を入力します。
+    8. 完了をクリックします。
+
+    証明書を再インポートするには、次の手順を実行します。
+
+    1. 証明書マネージャーを起動します。
+    2. インポートをクリックして、証明書のインポートウィザードを開始します。
+    3. エクスポート時に作成した .pfx ファイルの場所を開きます。
+    4. パスワードページで、秘密キーの強力な保護を有効にするを選択し、
+       エクスポート時に割り当てたパスワードを入力します。
+    5. 個人証明書ストアを選択します。
+    6. 完了をクリックします。
+
+署名の有効期限切れを防ぐ
+
+    スクリプト内のデジタル署名は、署名証明書の有効期限が切れるまで、または
+    署名証明書が有効な間にスクリプトが署名されたことをタイムスタンプサーバー
+    が検証できる限り、有効です。
+
+    ほとんどの署名証明書の有効期間は 1 年のみであるため、タイムスタンプ
+    サーバーを使用すると、ユーザーが長年にわたってスクリプトを使用できる
+    ようになります。
+
+関連項目
+    about_Execution_Policies
+    about_Profiles
+    Set-AuthenticodeSignature
+    Get-ExecutionPolicy
+    Set-ExecutionPolicy
+
+----
+原文: PowerShell-Docs (CC BY 4.0) の翻訳 / PSHelpJaJP

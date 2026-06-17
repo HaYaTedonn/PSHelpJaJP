@@ -1,0 +1,1287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<helpItems schema="maml" xmlns="http://msh">
+  <command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
+    <command:details>
+      <command:name>Get-Counter</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>Counter</command:noun>
+      <maml:description>
+        <maml:para>ローカル コンピューターまたはリモート コンピューターから、パフォーマンス カウンターのデータを取得します。</maml:para>
+      </maml:description>
+    </command:details>
+    <maml:description>
+      <maml:para>Get-Counter コマンドレットは、ローカル コンピューターまたはリモート コンピューターから、パフォーマンス カウンターのデータをリアルタイムで取得します。プロセッサ使用率、メモリ、ディスク、ネットワークなど、Windows のパフォーマンス モニターで監視できる各種のカウンターを対象にできます。</maml:para>
+      <maml:para>特定のカウンターを 1 回または連続して取得することも、-ListSet パラメーターを使用してコンピューターで利用可能なカウンター セットの一覧を取得することもできます。-SampleInterval パラメーターと -MaxSamples パラメーターを組み合わせることで、サンプリングの間隔や回数を制御できます。</maml:para>
+      <maml:para>このコマンドレットは Windows プラットフォームでのみ使用できます。</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-Counter</maml:name>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName, ByValue)" position="0" aliases="none">
+          <maml:name>Counter</maml:name>
+          <maml:description>
+            <maml:para>取得する対象のパフォーマンス カウンターのパスを指定します。\コンピューター名\カウンター セット(インスタンス)\カウンター の形式で記述します。複数のパスをコンマ区切りで指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>パフォーマンス カウンターのデータを取得する対象のコンピューターの名前を指定します。省略するとローカル コンピューターが対象になります。複数のコンピューター名をコンマ区切りで指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Continuous</maml:name>
+          <maml:description>
+            <maml:para>中断されるまで、サンプルを連続して取得します。連続取得を停止するには Ctrl + C を押します。-MaxSamples パラメーターと同時には指定できません。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>MaxSamples</maml:name>
+          <maml:description>
+            <maml:para>各カウンターから取得するサンプルの数を指定します。既定では 1 件のサンプルが取得されます。すべてのサンプルを取得するには -Continuous パラメーターを使用します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+          <dev:type>
+            <maml:name>Int64</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>SampleInterval</maml:name>
+          <maml:description>
+            <maml:para>連続するサンプルの取得間隔を秒単位で指定します。最小値は 1 秒で、既定値も 1 秒です。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
+          <dev:type>
+            <maml:name>Int32</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-Counter</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="True (ByValue)" position="0" aliases="none">
+          <maml:name>ListSet</maml:name>
+          <maml:description>
+            <maml:para>指定したパフォーマンス カウンター セットの一覧と詳細情報を取得します。ワイルドカード文字 * および ? を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>パフォーマンス カウンターのデータを取得する対象のコンピューターの名前を指定します。省略するとローカル コンピューターが対象になります。複数のコンピューター名をコンマ区切りで指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+        <maml:name>ComputerName</maml:name>
+        <maml:description>
+          <maml:para>パフォーマンス カウンターのデータを取得する対象のコンピューターの名前を指定します。省略するとローカル コンピューターが対象になります。複数のコンピューター名をコンマ区切りで指定できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>Continuous</maml:name>
+        <maml:description>
+          <maml:para>中断されるまで、サンプルを連続して取得します。連続取得を停止するには Ctrl + C を押します。-MaxSamples パラメーターと同時には指定できません。</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="false">SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>SwitchParameter</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>False</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName, ByValue)" position="0" aliases="none">
+        <maml:name>Counter</maml:name>
+        <maml:description>
+          <maml:para>取得する対象のパフォーマンス カウンターのパスを指定します。\コンピューター名\カウンター セット(インスタンス)\カウンター の形式で記述します。複数のパスをコンマ区切りで指定できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="True (ByValue)" position="0" aliases="none">
+        <maml:name>ListSet</maml:name>
+        <maml:description>
+          <maml:para>指定したパフォーマンス カウンター セットの一覧と詳細情報を取得します。ワイルドカード文字 * および ? を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>MaxSamples</maml:name>
+        <maml:description>
+          <maml:para>各カウンターから取得するサンプルの数を指定します。既定では 1 件のサンプルが取得されます。すべてのサンプルを取得するには -Continuous パラメーターを使用します。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+        <dev:type>
+          <maml:name>Int64</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>SampleInterval</maml:name>
+        <maml:description>
+          <maml:para>連続するサンプルの取得間隔を秒単位で指定します。最小値は 1 秒で、既定値も 1 秒です。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>Int32</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+        <maml:name>ProgressAction</maml:name>
+        <maml:description>
+          <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+        <dev:type>
+          <maml:name>ActionPreference</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>このコマンドレットには、カウンター パスの文字列をパイプで渡すことができます。</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>このコマンドレットは、パフォーマンス カウンターのサンプル データを表すオブジェクト、またはカウンター セットの情報を返します。</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>原文: PowerShell-Docs (CC BY 4.0) の翻訳 / PSHelpJaJP</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>------------------ 例1: 利用可能なカウンター セットの一覧を取得する ------------------</maml:title>
+        <dev:code>Get-Counter -ListSet *</dev:code>
+        <dev:remarks>
+          <maml:para>-ListSet パラメーターにワイルドカード * を指定すると、すべてのカウンター セットの名前、説明、パス、種類などの情報が一覧表示されます。</maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>-------------------- 例2: 単一のカウンターのサンプルを取得する --------------------</maml:title>
+        <dev:code>Get-Counter -Counter '\Processor(_Total)\% Processor Time'</dev:code>
+        <dev:remarks>
+          <maml:para>-Counter パラメーターでカウンターのパスを指定します。既定では 1 件のサンプルが取得されます。</maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>-------------------- 例3: 一定間隔で複数のサンプルを取得する --------------------</maml:title>
+        <dev:code>Get-Counter -Counter '\Memory\Available MBytes' -SampleInterval 5 -MaxSamples 3</dev:code>
+        <dev:remarks>
+          <maml:para>-SampleInterval パラメーターでサンプル間の待機秒数を、-MaxSamples パラメーターで取得するサンプル数を指定します。</maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>---------------- 例4: リモート コンピューターからカウンターを継続取得する ----------------</maml:title>
+        <dev:code>Get-Counter -Counter '\Processor(_Total)\% Processor Time' -ComputerName 'Server01' -Continuous</dev:code>
+        <dev:remarks>
+          <maml:para>-ComputerName パラメーターで対象のコンピューターを、-Continuous スイッチで連続取得を指定します。継続取得は Ctrl + C で停止できます。</maml:para>
+        </dev:remarks>
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>https://go.microsoft.com/fwlink/?LinkID=2109647</maml:linkText>
+        <maml:uri>https://go.microsoft.com/fwlink/?LinkID=2109647</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
+    <command:details>
+      <command:name>Get-WinEvent</command:name>
+      <command:verb>Get</command:verb>
+      <command:noun>WinEvent</command:noun>
+      <maml:description>
+        <maml:para>イベント ログおよびイベント トレース ログ ファイルから、ローカル コンピューターまたはリモート コンピューター上のイベントを取得します。</maml:para>
+      </maml:description>
+    </command:details>
+    <maml:description>
+      <maml:para>Get-WinEvent コマンドレットは、クラシックなイベント ログ (System ログや Application ログなど) や、Windows Vista 以降で導入された Windows イベント ログ テクノロジによって生成されるイベントを含め、イベント ログからイベントを取得します。また、ローカル コンピューターやリモート コンピューターで生成されたイベント トレース ログ (.etl) ファイルのイベントも取得できます。</maml:para>
+      <maml:para>ログ自体やイベント ログ プロバイダーの情報を取得することもできます。さらに、-FilterHashtable パラメーター、-FilterXPath パラメーター、-FilterXml パラメーターを使用して、特定のイベントだけを抽出する高度なフィルター処理を行えます。これにより、サーバー側でフィルター処理が実行されるため、大量のイベントを効率よく取得できます。</maml:para>
+      <maml:para>このコマンドレットを実行するには、対象のイベント ログに対する読み取りアクセス権が必要です。一部のログ (Security ログなど) では管理者特権が求められます。</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName, ByValue)" position="0" aliases="none">
+          <maml:name>LogName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のイベント ログの名前を指定します。ワイルドカード文字 * を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>FilterXPath</maml:name>
+          <maml:description>
+            <maml:para>XPath クエリを指定して、イベントをフィルター処理します。XPath 1.0 の構文の一部がサポートされます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description>
+            <maml:para>デバッグ ログや分析ログなど、通常は一覧に表示されないログを取得します。-ListLog または -FilterHashtable と共に使用します。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>MaxEvents</maml:name>
+          <maml:description>
+            <maml:para>返されるイベントの最大数を指定します。既定では、対象から取得できるすべてのイベントが返されます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+          <dev:type>
+            <maml:name>Int64</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Oldest</maml:name>
+          <maml:description>
+            <maml:para>イベントを古い順 (記録された順) で返します。既定では新しいイベントから順に返されます。イベント トレース ログ (.etl) ファイルやクラシック ログでは、このパラメーターが必須となる場合があります。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+          <maml:name>ListLog</maml:name>
+          <maml:description>
+            <maml:para>指定したイベント ログの構成情報を取得します。ワイルドカード文字 * を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description>
+            <maml:para>デバッグ ログや分析ログなど、通常は一覧に表示されないログを取得します。-ListLog または -FilterHashtable と共に使用します。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+          <maml:name>ListProvider</maml:name>
+          <maml:description>
+            <maml:para>指定したイベント ログ プロバイダーと、そのプロバイダーが書き込むログの情報を取得します。ワイルドカード文字 * を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName)" position="0" aliases="none">
+          <maml:name>ProviderName</maml:name>
+          <maml:description>
+            <maml:para>イベントを書き込んだイベント ログ プロバイダーの名前を指定します。ワイルドカード文字 * を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>FilterXPath</maml:name>
+          <maml:description>
+            <maml:para>XPath クエリを指定して、イベントをフィルター処理します。XPath 1.0 の構文の一部がサポートされます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description>
+            <maml:para>デバッグ ログや分析ログなど、通常は一覧に表示されないログを取得します。-ListLog または -FilterHashtable と共に使用します。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>MaxEvents</maml:name>
+          <maml:description>
+            <maml:para>返されるイベントの最大数を指定します。既定では、対象から取得できるすべてのイベントが返されます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+          <dev:type>
+            <maml:name>Int64</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Oldest</maml:name>
+          <maml:description>
+            <maml:para>イベントを古い順 (記録された順) で返します。既定では新しいイベントから順に返されます。イベント トレース ログ (.etl) ファイルやクラシック ログでは、このパラメーターが必須となる場合があります。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+          <maml:name>FilterHashtable</maml:name>
+          <maml:description>
+            <maml:para>キーと値のペアで構成されるハッシュテーブルを指定して、イベントをフィルター処理します。指定できるキーには LogName 、 ProviderName 、 Level 、 StartTime 、 EndTime 、 ID などがあります。サーバー側でフィルターが評価されるため、大量のイベントを効率よく取得できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Hashtable[]</command:parameterValue>
+          <dev:type>
+            <maml:name>Hashtable[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description>
+            <maml:para>デバッグ ログや分析ログなど、通常は一覧に表示されないログを取得します。-ListLog または -FilterHashtable と共に使用します。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>MaxEvents</maml:name>
+          <maml:description>
+            <maml:para>返されるイベントの最大数を指定します。既定では、対象から取得できるすべてのイベントが返されます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+          <dev:type>
+            <maml:name>Int64</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Oldest</maml:name>
+          <maml:description>
+            <maml:para>イベントを古い順 (記録された順) で返します。既定では新しいイベントから順に返されます。イベント トレース ログ (.etl) ファイルやクラシック ログでは、このパラメーターが必須となる場合があります。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+          <maml:name>FilterXml</maml:name>
+          <maml:description>
+            <maml:para>構造化された XML クエリを指定して、取得するイベントを選択します。複数のソースから複雑な条件でイベントを取得する場合に使用します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">XmlDocument</command:parameterValue>
+          <dev:type>
+            <maml:name>XmlDocument</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+          <maml:name>ComputerName</maml:name>
+          <maml:description>
+            <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>MaxEvents</maml:name>
+          <maml:description>
+            <maml:para>返されるイベントの最大数を指定します。既定では、対象から取得できるすべてのイベントが返されます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+          <dev:type>
+            <maml:name>Int64</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Oldest</maml:name>
+          <maml:description>
+            <maml:para>イベントを古い順 (記録された順) で返します。既定では新しいイベントから順に返されます。イベント トレース ログ (.etl) ファイルやクラシック ログでは、このパラメーターが必須となる場合があります。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName)" position="0" aliases="PSPath">
+          <maml:name>Path</maml:name>
+          <maml:description>
+            <maml:para>イベントを読み取る対象のイベント ログ ファイル (.evtx または .etl) のパスを指定します。ワイルドカード文字 * および ? を使用できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+          <dev:type>
+            <maml:name>String[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Credential</maml:name>
+          <maml:description>
+            <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+          <dev:type>
+            <maml:name>PSCredential</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>FilterXPath</maml:name>
+          <maml:description>
+            <maml:para>XPath クエリを指定して、イベントをフィルター処理します。XPath 1.0 の構文の一部がサポートされます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>MaxEvents</maml:name>
+          <maml:description>
+            <maml:para>返されるイベントの最大数を指定します。既定では、対象から取得できるすべてのイベントが返されます。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+          <dev:type>
+            <maml:name>Int64</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Oldest</maml:name>
+          <maml:description>
+            <maml:para>イベントを古い順 (記録された順) で返します。既定では新しいイベントから順に返されます。イベント トレース ログ (.etl) ファイルやクラシック ログでは、このパラメーターが必須となる場合があります。</maml:para>
+          </maml:description>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>False</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="Cn">
+        <maml:name>ComputerName</maml:name>
+        <maml:description>
+          <maml:para>イベントを取得する対象のコンピューターの名前を指定します。ローカル コンピューターの場合は省略するか、ドット (.) を指定します。NetBIOS 名、IP アドレス、または完全修飾ドメイン名 (FQDN) を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+        <dev:type>
+          <maml:name>String</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>Credential</maml:name>
+        <maml:description>
+          <maml:para>この操作を実行する権限を持つユーザー アカウントを指定します。既定値は現在のユーザーです。Get-Credential コマンドレットが返す PSCredential オブジェクトを指定できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">PSCredential</command:parameterValue>
+        <dev:type>
+          <maml:name>PSCredential</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+        <maml:name>FilterHashtable</maml:name>
+        <maml:description>
+          <maml:para>キーと値のペアで構成されるハッシュテーブルを指定して、イベントをフィルター処理します。指定できるキーには LogName 、 ProviderName 、 Level 、 StartTime 、 EndTime 、 ID などがあります。サーバー側でフィルターが評価されるため、大量のイベントを効率よく取得できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Hashtable[]</command:parameterValue>
+        <dev:type>
+          <maml:name>Hashtable[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>FilterXPath</maml:name>
+        <maml:description>
+          <maml:para>XPath クエリを指定して、イベントをフィルター処理します。XPath 1.0 の構文の一部がサポートされます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+        <dev:type>
+          <maml:name>String</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+        <maml:name>FilterXml</maml:name>
+        <maml:description>
+          <maml:para>構造化された XML クエリを指定して、取得するイベントを選択します。複数のソースから複雑な条件でイベントを取得する場合に使用します。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">XmlDocument</command:parameterValue>
+        <dev:type>
+          <maml:name>XmlDocument</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>Force</maml:name>
+        <maml:description>
+          <maml:para>デバッグ ログや分析ログなど、通常は一覧に表示されないログを取得します。-ListLog または -FilterHashtable と共に使用します。</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="false">SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>SwitchParameter</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>False</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+        <maml:name>ListLog</maml:name>
+        <maml:description>
+          <maml:para>指定したイベント ログの構成情報を取得します。ワイルドカード文字 * を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+        <maml:name>ListProvider</maml:name>
+        <maml:description>
+          <maml:para>指定したイベント ログ プロバイダーと、そのプロバイダーが書き込むログの情報を取得します。ワイルドカード文字 * を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName, ByValue)" position="0" aliases="none">
+        <maml:name>LogName</maml:name>
+        <maml:description>
+          <maml:para>イベントを取得する対象のイベント ログの名前を指定します。ワイルドカード文字 * を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>MaxEvents</maml:name>
+        <maml:description>
+          <maml:para>返されるイベントの最大数を指定します。既定では、対象から取得できるすべてのイベントが返されます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Int64</command:parameterValue>
+        <dev:type>
+          <maml:name>Int64</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>Oldest</maml:name>
+        <maml:description>
+          <maml:para>イベントを古い順 (記録された順) で返します。既定では新しいイベントから順に返されます。イベント トレース ログ (.etl) ファイルやクラシック ログでは、このパラメーターが必須となる場合があります。</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="false">SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>SwitchParameter</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>False</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName)" position="0" aliases="PSPath">
+        <maml:name>Path</maml:name>
+        <maml:description>
+          <maml:para>イベントを読み取る対象のイベント ログ ファイル (.evtx または .etl) のパスを指定します。ワイルドカード文字 * および ? を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="True (ByPropertyName)" position="0" aliases="none">
+        <maml:name>ProviderName</maml:name>
+        <maml:description>
+          <maml:para>イベントを書き込んだイベント ログ プロバイダーの名前を指定します。ワイルドカード文字 * を使用できます。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>String[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+        <maml:name>ProgressAction</maml:name>
+        <maml:description>
+          <maml:para>コマンドレットの実行中に表示される進行状況インジケーターに対して、PowerShell がどのように応答するかを指定します。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+        <dev:type>
+          <maml:name>ActionPreference</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>このコマンドレットには、ログ名、プロバイダー名、またはファイル パスの文字列をパイプで渡すことができます。</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Diagnostics.Eventing.Reader.EventRecord</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>イベントを取得した場合、このコマンドレットはイベント レコード オブジェクトを返します。</maml:para>
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Diagnostics.Eventing.Reader.ProviderMetadata</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-ListProvider を指定した場合、このコマンドレットはプロバイダーのメタデータ オブジェクトを返します。</maml:para>
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Diagnostics.Eventing.Reader.EventLogConfiguration</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>-ListLog を指定した場合、このコマンドレットはイベント ログの構成オブジェクトを返します。</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>原文: PowerShell-Docs (CC BY 4.0) の翻訳 / PSHelpJaJP</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>------------------------ 例1: ログの一覧を取得する ------------------------</maml:title>
+        <dev:code>Get-WinEvent -ListLog *</dev:code>
+        <dev:remarks>
+          <maml:para>-ListLog パラメーターにワイルドカード * を指定すると、すべてのログの名前、レコード数、ファイル サイズなどの情報が一覧表示されます。</maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>------------------- 例2: 特定のログから最新のイベントを取得する -------------------</maml:title>
+        <dev:code>Get-WinEvent -LogName 'System' -MaxEvents 10</dev:code>
+        <dev:remarks>
+          <maml:para>-LogName パラメーターで対象のログを指定し、-MaxEvents パラメーターで取得するイベント数を制限します。既定では新しいイベントから順に返されます。</maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>------------------ 例3: ハッシュテーブルでイベントをフィルターする ------------------</maml:title>
+        <dev:code>$filter = @{
+    LogName   = 'Application'
+    Level     = 2
+    StartTime = (Get-Date).AddDays(-1)
+}
+Get-WinEvent -FilterHashtable $filter</dev:code>
+        <dev:remarks>
+          <maml:para>-FilterHashtable パラメーターを使うと、サーバー側で効率よくフィルター処理が行われます。Level の値 2 はエラー、3 は警告、4 は情報を表します。</maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>----------------- 例4: 保存済みのログ ファイルからイベントを読み取る -----------------</maml:title>
+        <dev:code>Get-WinEvent -Path 'C:\Logs\Archive-System.evtx' -Oldest</dev:code>
+        <dev:remarks>
+          <maml:para>-Path パラメーターで保存済みのログ ファイルを指定します。-Oldest スイッチを指定すると、古いイベントから順に返されます。</maml:para>
+        </dev:remarks>
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>https://go.microsoft.com/fwlink/?LinkID=2096581</maml:linkText>
+        <maml:uri>https://go.microsoft.com/fwlink/?LinkID=2096581</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:MSHelp="http://msdn.microsoft.com/mshelp">
+    <command:details>
+      <command:name>New-WinEvent</command:name>
+      <command:verb>New</command:verb>
+      <command:noun>WinEvent</command:noun>
+      <maml:description>
+        <maml:para>登録済みの ETW イベントプロバイダーからイベントを書き込みます。</maml:para>
+      </maml:description>
+    </command:details>
+    <maml:description>
+      <maml:para>New-WinEvent コマンドレットは、登録済みの ETW (Event Tracing for Windows) イベントプロバイダーからイベントを書き込みます。このコマンドレットを使用すると、プロバイダーのマニフェストで定義されたイベントを、その ID とペイロードを指定して送出できます。</maml:para>
+      <maml:para>書き込めるイベントは、対象プロバイダーがあらかじめシステムに登録しているものに限られます。送出されたイベントは、Get-WinEvent コマンドレットや、イベントビューアーなどのツールで参照できるイベントログに記録されます。</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>New-WinEvent</maml:name>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+          <maml:name>ProviderName</maml:name>
+          <maml:description>
+            <maml:para>イベントを書き込む ETW イベントプロバイダーの名前を指定します。指定するプロバイダーは、システムに登録されている必要があります。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+          <dev:type>
+            <maml:name>String</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="1" aliases="none">
+          <maml:name>Id</maml:name>
+          <maml:description>
+            <maml:para>書き込むイベントの ID を指定します。指定する ID は、対象プロバイダーのマニフェストで定義されている必要があります。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
+          <dev:type>
+            <maml:name>Int32</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="2" aliases="none">
+          <maml:name>Payload</maml:name>
+          <maml:description>
+            <maml:para>イベントに含めるペイロード (データ) を指定します。指定する値は、プロバイダーのマニフェストでイベントに定義されたデータと一致する必要があります。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Object[]</command:parameterValue>
+          <dev:type>
+            <maml:name>Object[]</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>Version</maml:name>
+          <maml:description>
+            <maml:para>書き込むイベント定義のバージョンを指定します。同じイベント ID に対して複数のバージョンが定義されている場合に、対象とするバージョンを指定します。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">Byte</command:parameterValue>
+          <dev:type>
+            <maml:name>Byte</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+          <maml:name>ProgressAction</maml:name>
+          <maml:description>
+            <maml:para>PowerShell が、コマンドレットや関数によってスクリプト、コマンドレット、関数の実行中に生成される進行状況の更新にどのように応答するかを指定します。詳細については about_Preference_Variables の $ProgressPreference を参照してください。</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+          <dev:type>
+            <maml:name>ActionPreference</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="1" aliases="none">
+        <maml:name>Id</maml:name>
+        <maml:description>
+          <maml:para>書き込むイベントの ID を指定します。指定する ID は、対象プロバイダーのマニフェストで定義されている必要があります。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>Int32</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="2" aliases="none">
+        <maml:name>Payload</maml:name>
+        <maml:description>
+          <maml:para>イベントに含めるペイロード (データ) を指定します。指定する値は、プロバイダーのマニフェストでイベントに定義されたデータと一致する必要があります。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Object[]</command:parameterValue>
+        <dev:type>
+          <maml:name>Object[]</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="true" variableLength="true" globbing="false" pipelineInput="False" position="0" aliases="none">
+        <maml:name>ProviderName</maml:name>
+        <maml:description>
+          <maml:para>イベントを書き込む ETW イベントプロバイダーの名前を指定します。指定するプロバイダーは、システムに登録されている必要があります。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+        <dev:type>
+          <maml:name>String</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>Version</maml:name>
+        <maml:description>
+          <maml:para>書き込むイベント定義のバージョンを指定します。同じイベント ID に対して複数のバージョンが定義されている場合に、対象とするバージョンを指定します。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">Byte</command:parameterValue>
+        <dev:type>
+          <maml:name>Byte</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="proga">
+        <maml:name>ProgressAction</maml:name>
+        <maml:description>
+          <maml:para>PowerShell が、コマンドレットや関数によってスクリプト、コマンドレット、関数の実行中に生成される進行状況の更新にどのように応答するかを指定します。詳細については about_Preference_Variables の $ProgressPreference を参照してください。</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="false">ActionPreference</command:parameterValue>
+        <dev:type>
+          <maml:name>ActionPreference</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>None</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>このコマンドレットにオブジェクトをパイプで渡すことはできません。</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>このコマンドレットは出力を返しません。</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>原文: PowerShell-Docs (CC BY 4.0) の翻訳 / PSHelpJaJP</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>-------------------- 例1: プロバイダーからイベントを書き込む --------------------</maml:title>
+        <dev:code>New-WinEvent -ProviderName Microsoft-Windows-PowerShell -Id 9999</dev:code>
+        <dev:remarks>
+          <maml:para>
+          </maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>------------------- 例2: ペイロードを指定してイベントを書き込む -------------------</maml:title>
+        <dev:code>New-WinEvent -ProviderName Microsoft-Windows-PowerShell -Id 9999 -Payload @('message1', 'message2')</dev:code>
+        <dev:remarks>
+          <maml:para>
+          </maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>------------------- 例3: バージョンを指定してイベントを書き込む -------------------</maml:title>
+        <dev:code>New-WinEvent -ProviderName Microsoft-Windows-PowerShell -Id 9999 -Version 1 -Payload @('message1')</dev:code>
+        <dev:remarks>
+          <maml:para>
+          </maml:para>
+        </dev:remarks>
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>https://go.microsoft.com/fwlink/?LinkID=2096808</maml:linkText>
+        <maml:uri>https://go.microsoft.com/fwlink/?LinkID=2096808</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>
