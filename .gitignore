@@ -10,3 +10,6 @@ Thumbs.db
 # 注: build/maml/ の生成MAMLはあえてコミットする
 #     （利用者が platyPS 無しで Patch-CmdletHelp.ps1 を実行できるように）
 # 注: build/phase2-demo/ は実証サンプルとして保持
+
+# Claude Code セッション関連（公開不要）
+.claude/
