@@ -98,10 +98,10 @@ PrivateData = @{
         Tags = 'Help','Japanese','日本語','Localization','about','PowerShell7','ja-JP'
 
         # A URL to the license for this module.
-        LicenseUri = 'https://github.com/yourname/PSHelpJaJP/blob/main/LICENSE'
+        LicenseUri = 'https://github.com/HaYaTedonn/PSHelpJaJP/blob/main/LICENSE'
 
         # A URL to the main website for this project.
-        ProjectUri = 'https://github.com/yourname/PSHelpJaJP'
+        ProjectUri = 'https://github.com/HaYaTedonn/PSHelpJaJP'
 
         # A URL to an icon representing this module.
         # IconUri = ''

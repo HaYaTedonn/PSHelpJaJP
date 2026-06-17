@@ -2,19 +2,20 @@
 
 PSHelpJaJP は **2系統**で配布します。
 
-| 配布物 | 内容 | 手段 | 権限 |
-|---|---|---|---|
-| **PSHelpJaJP モジュール** | about_ 日本語トピック 96本 | PowerShell Gallery | 利用者は管理者不要 |
-| **コマンドレット日本語ヘルプ** | MAML 242本（4モジュール） | GitHub リポジトリ + `Patch-CmdletHelp.ps1` | 適用時のみ管理者 |
+| 配布物                         | 内容                        | 手段                                       | 権限               |
+| ------------------------------ | --------------------------- | ------------------------------------------ | ------------------ |
+| **PSHelpJaJP モジュール**      | about\_ 日本語トピック 96本 | PowerShell Gallery                         | 利用者は管理者不要 |
+| **コマンドレット日本語ヘルプ** | MAML 242本（4モジュール）   | GitHub リポジトリ + `Patch-CmdletHelp.ps1` | 適用時のみ管理者   |
 
 ---
 
 ## 0. 公開前チェック（必須）
 
-1. `module/PSHelpJaJP/PSHelpJaJP.psd1` の `ProjectUri` / `LicenseUri` を
-   **自分の実GitHubアカウント**の URL に置換（現在 `yourname` プレースホルダ）。
-2. `README.md` / `build/Publish.ps1` 内の `yourname` も置換。
-3. `Test-ModuleManifest module/PSHelpJaJP/PSHelpJaJP.psd1` がエラーなく通ること。
+1. GitHub アカウントは **HaYaTedonn**。`PSHelpJaJP.psd1` の `ProjectUri` /
+   `LicenseUri` は `https://github.com/HaYaTedonn/PSHelpJaJP` に設定済み。
+2. `Test-ModuleManifest module/PSHelpJaJP/PSHelpJaJP.psd1` がエラーなく通ること。
+3. GitHub CLI で対象アカウントにログイン済みであること（`gh auth status`）。
+   別アカウントの場合は `gh auth login` で HaYaTedonn に切り替える。
 
 ## 1. GitHub へ公開
 
@@ -47,7 +48,7 @@ Get-Help about_Comparison_Operators   # 日本語で表示
 
 ```powershell
 # リポジトリを取得後、管理者 PowerShell で
-git clone https://github.com/<you>/PSHelpJaJP.git
+git clone https://github.com/HaYaTedonn/PSHelpJaJP.git
 cd PSHelpJaJP
 ./build/Patch-CmdletHelp.ps1            # $PSHOME 配下へMAML配置（要管理者）
 # 確認
